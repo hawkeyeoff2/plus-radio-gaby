@@ -1,0 +1,31 @@
+workflows:
+  radiofr-ios:
+    name: Radio FR (IPA non signé)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Installer XcodeGen
+        script: brew install xcodegen
+      - name: Générer le projet Xcode
+        script: xcodegen generate
+      - name: Compiler (sans signature)
+        script: |
+          xcodebuild \
+            -project RadioFR.xcodeproj \
+            -scheme RadioFR \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Créer le .ipa
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/RadioFR.app Payload/
+          zip -qr RadioFR.ipa Payload
+    artifacts:
+      - RadioFR.ipa
