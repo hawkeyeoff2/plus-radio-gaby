@@ -1,0 +1,22 @@
+name: RadioFR
+options:
+  bundleIdPrefix: com.example
+targets:
+  RadioFR:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Radio FR
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.radiofr
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
